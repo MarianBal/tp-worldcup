@@ -1,0 +1,126 @@
+<section class="final-shell" *ngIf="pageState as state">
+  <!-- EMPTY STATE -->
+  <section
+    class="empty-state"
+    *ngIf="!state.errorMessage && state.showNoFinalState"
+  >
+    <div class="empty-card">
+      <h2>Es hora de jugar la final</h2>
+      <p>
+        Iniciá el partido y llevá a <strong>{{ teamName }}</strong> a la gloria.
+      </p>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="onStartFinal()"
+        [disabled]="state.starting"
+      >
+        {{ state.starting ? "Iniciando..." : "Jugar Final" }}
+      </button>
+    </div>
+  </section>
+
+  <!-- ERROR -->
+  <section class="error-state" *ngIf="state.errorMessage">
+    <div class="error-card">
+      <h3>Ocurrió un error</h3>
+      <p>{{ state.errorMessage }}</p>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section
+    class="match-layout"
+    *ngIf="!state.showNoFinalState && !state.errorMessage && state.data as data"
+  >
+    <!-- CARD GAME DATA -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Final del Mundial</span>
+        <span
+          class="badge"
+          [class.badge-green]="!data.isFinished"
+          [class.badge-gray]="data.isFinished"
+        >
+          {{ data.isFinished ? "Finalizado" : "En juego" }}
+        </span>
+      </div>
+
+      <div class="match-card-team">
+        <span class="match-card-name">{{ data.teamName }}</span>
+        <span class="match-card-score">{{ data.score }}</span>
+        <span class="match-card-name">{{ data.opponentName }}</span>
+      </div>
+    </div>
+
+    <!-- INFO -->
+    <section class="match-info">
+      <div class="info-card">
+        <span class="label"> Minuto </span>
+        <strong> {{ data.minute }}' </strong>
+      </div>
+
+      <div class="info-card">
+        <span class="label"> Turno </span>
+        <strong> {{ data.turn }} </strong>
+      </div>
+
+      <div class="info-card">
+        <span class="label"> Zona </span>
+        <strong> {{ zoneLabel(data.zone) }} </strong>
+      </div>
+
+      <div class="info-card">
+        <span class="label"> Posesión </span>
+        <strong> {{ data.ballCarrier }} </strong>
+      </div>
+
+      <div class="info-card">
+        <span class="label"> Evento </span>
+        <strong> {{ eventTypeLabel(data.eventType) }} </strong>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="chat-container">
+      <div class="chat-stream">
+        <!-- MAP ACTIONS -->
+        <div
+          *ngFor="let message of data.messageItems"
+          class="message"
+        >
+          <div class="message-bubble">
+            <div> {{ message.text }} </div>
+            <span> {{ message.minute }}' · turno {{ message.turn }} </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPTIONS -->
+      <footer
+        class="chat-actions"
+        *ngIf="!data.isFinished && data.options?.length"
+      >
+        <button
+          *ngFor="let option of data.options"
+          type="button"
+          class="action-btn"
+          [class.action-btn-warning]="option.action === QUIT_MATCH"
+          [disabled]="state.sending"
+          (click)="onPlay(option.index)"
+        >
+          <span *ngIf="option.action === QUIT_MATCH">⚠️ </span>{{ option.index }} · {{ option.label }}
+        </button>
+      </footer>
+
+      <p class="action-error" *ngIf="state.actionErrorMessage">{{ state.actionErrorMessage }}</p>
+    </section>
+
+    <!-- FINAL RESULT -->
+    <section class="final-result" *ngIf="data.isFinished">
+      <h2> {{ data.result }} </h2>
+      <p>La final terminó</p>
+    </section>
+  </section>
+</section>

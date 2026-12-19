@@ -1,0 +1,106 @@
+<main class="history-page">
+  <header class="history-header">
+    <h1>Historial de Mundiales</h1>
+  </header>
+
+  <!-- Estado: cargando -->
+  <section *ngIf="vm.loading" class="state-container">
+    <p class="state-text">Cargando historial...</p>
+  </section>
+
+  <!-- Estado: error -->
+  <section *ngIf="!vm.loading && vm.errorMessage" class="state-container">
+    <p class="state-error">{{ vm.errorMessage }}</p>
+  </section>
+
+  <!-- Estado: sin historial -->
+  <section *ngIf="!vm.loading && !vm.errorMessage && vm.showNoHistoryState" class="state-container">
+    <div class="no-data">
+      <span class="no-data-icon">🏆</span>
+      <p>No hay mundiales completados aún.</p>
+      <p>Jugá y terminá una final para ver el historial.</p>
+    </div>
+  </section>
+
+  <!-- Estado: datos disponibles -->
+  <section *ngIf="!vm.loading && !vm.errorMessage && !vm.showNoHistoryState" class="history-list">
+    <article *ngFor="let wc of vm.items" class="world-cup-card">
+
+      <header class="card-header">
+        <h2>Mundial {{ wc.edition }}</h2>
+        <span class="card-date">Final: {{ wc.finalDate | date:'dd/MM/yyyy HH:mm' }}</span>
+
+      </header>
+
+      <div class="podium">
+        <div class="podium-item gold">
+          <span class="medal">🥇</span>
+          <span class="label">Campeón</span>
+          <span class="team">{{ wc.champion }}</span>
+        </div>
+        <div class="podium-item silver">
+          <span class="medal">🥈</span>
+          <span class="label">Subcampeón</span>
+          <span class="team">{{ wc.runnerUp }}</span>
+        </div>
+        <div class="podium-item bronze">
+          <span class="medal">🥉</span>
+          <span class="label">Tercer puesto</span>
+          <span class="team">{{ wc.thirdPlace }}</span>
+        </div>
+        <div class="podium-item fourth">
+          <span class="medal">4°</span>
+          <span class="label">Cuarto puesto</span>
+          <span class="team">{{ wc.fourthPlace }}</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-label">Partidos</span>
+          <span class="stat-value">{{ wc.totalMatches }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Goles</span>
+          <span class="stat-value">{{ wc.totalGoals }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Promedio goles</span>
+          <span class="stat-value">{{ wc.averageGoalsPerMatch }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">🟨 Amarillas</span>
+          <span class="stat-value">{{ wc.yellowCards }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">🟥 Rojas</span>
+          <span class="stat-value">{{ wc.redCards }}</span>
+        </div>
+      </div>
+
+      <div class="leaders">
+        <div class="leader-item">
+          <span class="leader-label">⚽ Goleador</span>
+          <span class="leader-name">{{ wc.topScorer.playerName }}</span>
+          <span class="leader-team">{{ wc.topScorer.teamName }} — {{ wc.topScorer.goals }} goles</span>
+        </div>
+        <div class="leader-item">
+          <span class="leader-label">🎯 Asistente</span>
+          <span class="leader-name">{{ wc.topAssist.playerName }}</span>
+          <span class="leader-team">{{ wc.topAssist.teamName }} — {{ wc.topAssist.assists }} asistencias</span>
+        </div>
+        <div class="leader-item">
+          <span class="leader-label">✅ Mejor Fair Play</span>
+          <span class="leader-name">{{ wc.bestFairPlay.teamName }}</span>
+          <span class="leader-team">{{ wc.bestFairPlay.cards }} tarjetas</span>
+        </div>
+        <div class="leader-item">
+          <span class="leader-label">❌ Peor Fair Play</span>
+          <span class="leader-name">{{ wc.worstFairPlay.teamName }}</span>
+          <span class="leader-team">{{ wc.worstFairPlay.cards }} tarjetas</span>
+        </div>
+      </div>
+
+    </article>
+  </section>
+</main>

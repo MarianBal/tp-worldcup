@@ -1,0 +1,53 @@
+<section class="rivals-container">
+  <header class="page-header">
+    <h2>Rivales Históricos</h2>
+    <p>Conocé a los clásicos oponentes de nuestra selección.</p>
+  </header>
+
+  <div *ngIf="viewModel.loading" class="status-message loading">
+    <p>Cargando información de los rivales...</p>
+  </div>
+
+  <div *ngIf="viewModel.errorMessage" class="status-message error">
+    <p>{{ viewModel.errorMessage }}</p>
+  </div>
+
+  <div *ngIf="!viewModel.loading && !viewModel.errorMessage && viewModel.totalRivals === 0" class="status-message empty">
+    <p>Actualmente nuestro equipo no tiene rivales históricos registrados.</p>
+  </div>
+
+  <div class="rivals-grid" *ngIf="!viewModel.loading && viewModel.totalRivals > 0">
+    
+    <article class="rival-card" *ngFor="let rival of viewModel.rivals">
+      <div class="card-header">
+        <img [src]="'https://flagcdn.com/w80/' + rival.flag + '.png'" alt="Bandera de {{ rival.name }}" class="flag-img">
+        <h3>{{ rival.name }} ({{ rival.shortCode }})</h3>
+      </div>
+      
+      <div class="card-body">
+        <div class="info-row">
+          <span class="label">Confederación:</span>
+          <span class="value"> {{ rival.confederation }}</span> 
+        </div>
+        <div class="info-row">
+          <span class="label">Rating Overall:</span>
+          <span class="value"> {{ rival.overallRating }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">DT:</span>
+          <span class="value"> {{ rival.coachName }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Capitán:</span>
+          <span class="value"> {{ rival.captainName }}</span>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <span class="badge strategy">{{ rival.strategyLabel }}</span>
+        <span class="badge formation">{{ rival.formation }}</span>
+      </div>
+    </article>
+
+  </div>
+</section>

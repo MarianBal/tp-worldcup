@@ -1,0 +1,36 @@
+
+
+<ng-container *ngIf="viewModel as pageState">
+
+  <div *ngIf="pageState.loading">Cargando...</div>
+
+  <div *ngIf="!pageState.loading && pageState.errorMessage">
+    Error: {{ pageState.errorMessage }}
+  </div>
+
+
+  <div *ngIf="!pageState.loading && !pageState.errorMessage && pageState.showNoSimulationState">
+    No hay datos. Simula el mundial primero.
+  </div>
+
+  <ng-container *ngIf="!pageState.loading && !pageState.errorMessage && !pageState.showNoSimulationState && pageState.journey as journey">
+
+    <h3>{{ pageState.selectedTeamLabel }}</h3>
+    <p>Etapa: {{ journey.stageReachedLabel || journey.stageReached }}</p>
+    <p>{{ journey.summary }}</p>
+    <p>Partidos jugados: {{ journey.matchesPlayed }}</p>
+
+    <h4>Partidos:</h4>
+    <ul>
+      <li *ngFor="let match of journey.matches">
+        {{ match.stageLabel || match.stage }}
+        - {{ match.scoreLabel }}
+        - {{ match.opponentTeamName }}
+        - {{ match.resultLabel }}
+        - {{ match.resolutionLabel || match.resolution }}
+      </li>
+    </ul>
+
+  </ng-container>
+
+</ng-container>

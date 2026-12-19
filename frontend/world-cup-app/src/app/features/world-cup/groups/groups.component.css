@@ -1,0 +1,90 @@
+.groups-summary-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bg-card-hover);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.groups-legend {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.groups-legend-main {
+  color: var(--text-muted);
+}
+
+.groups-legend-best-third {
+  color: #2196f3;
+  font-weight: 700;
+}
+
+.qualification-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.qualification-mark-qualified {
+  color: #4caf50;
+}
+
+.qualification-mark-best-third {
+  color: #2196f3;
+}
+
+.group-table tr.best-third td:first-child {
+  border-left: 3px solid #2196f3;
+}
+
+.group-table tr.highlight-row td {
+  background: color-mix(in srgb, var(--team-primary) 18%, var(--bg-card-hover));
+  border-top: 1px solid color-mix(in srgb, var(--team-primary) 45%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--team-primary) 45%, transparent);
+}
+
+.group-table tr.highlight-row td:first-child {
+  border-left: 3px solid var(--team-primary);
+}
+
+.selected-team-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--team-primary);
+  color: var(--team-primary-contrast);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .groups-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .group-selector {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .group-btn {
+    min-width: 42px;
+    padding: 7px 0;
+  }
+}

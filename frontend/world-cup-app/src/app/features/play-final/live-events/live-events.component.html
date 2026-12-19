@@ -1,0 +1,16 @@
+<section class="card">
+  <div class="card-header">
+    <span class="card-title">Eventos en vivo</span>
+  </div>
+
+  <div *ngIf="isLoading">Cargando datos...</div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage">
+    <p>Respuesta cruda del backend:</p>
+    <pre>{{ liveEventsData | json }}</pre>
+  </div>
+</section>

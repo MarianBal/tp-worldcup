@@ -1,0 +1,30 @@
+:host {
+  display: contents;
+}
+
+button.nav-item {
+  width: 100%;
+  background: transparent;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  text-align: left;
+}
+
+
+.team-logo {
+
+  width: 65px;
+  height: 65px;
+
+  object-fit: contain;
+
+  display: flex;
+
+  margin: 12px auto;
+
+  padding: 4px;
+
+  border-radius: 50%;
+
+}

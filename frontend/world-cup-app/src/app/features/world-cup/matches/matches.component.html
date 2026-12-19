@@ -1,0 +1,65 @@
+<section class="card">
+  <div class="card-header">
+    <span class="card-title">Partidos de República Checa</span>
+  </div>
+
+  <p *ngIf="loading">Cargando partidos...</p>
+
+  <p *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <div *ngIf="!loading && !errorMessage">
+    <p>
+      Total: {{ totalMatches }} |
+      Jugados: {{ playedMatches }} |
+      Pendientes: {{ pendingMatches }}
+    </p>
+
+    <article *ngFor="let match of matches" class="match-card"> 
+      <h3>
+        {{ match.homeTeamName }} {{ match.scoreText }} {{ match.awayTeamName }} 
+      </h3>
+
+      <p>Fase: {{ match.stage }}</p>
+      <p>Grupo: {{ match.groupName }}</p>
+      <p>Resolución: {{ match.resolution }}</p>
+
+      <p *ngIf="match.winnerTeamName">
+        Ganador: {{ match.winnerTeamName }}
+      </p>
+
+      <p *ngIf="match.playerOfMatch">
+        Jugador del partido:
+        {{ match.playerOfMatch.playerName }}
+        ({{ match.playerOfMatch.teamName }})
+      </p>
+
+      <button type="button" (click)="toggleMatchDetails(match.matchCode)">
+        {{ isMatchSelected(match.matchCode) ? 'Ocultar detalle' : 'Ver detalle' }}
+      </button>
+
+      <div *ngIf="isMatchSelected(match.matchCode)">
+        <h4>Primer tiempo</h4>
+        <p *ngFor="let event of match.timeline.FIRST_HALF">
+          {{ event.minute }}' - {{ event.text }} <!-- Muestra el minuto y la descripción de cada evento del primer tiempo --> 
+        </p>
+
+        <h4>Segundo tiempo</h4>
+        <p *ngFor="let event of match.timeline.SECOND_HALF">
+          {{ event.minute }}' - {{ event.text }}
+        </p>
+
+        <h4 *ngIf="match.timeline.EXTRA_TIME.length > 0">Suplementario</h4> <!-- Solo muestra el título "Suplementario" si hay eventos de tiempo extra en el partido -->
+        <p *ngFor="let event of match.timeline.EXTRA_TIME">
+          {{ event.minute }}' - {{ event.text }}
+        </p>
+
+        <h4 *ngIf="match.timeline.PENALTIES.length > 0">Penales</h4> <!-- Solo muestra el título "Penales" si hay eventos de penales en el partido -->
+        <p *ngFor="let event of match.timeline.PENALTIES">
+          {{ event.text }}
+        </p>
+      </div>
+    </article>
+  </div>
+</section>

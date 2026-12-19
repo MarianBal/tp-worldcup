@@ -1,0 +1,205 @@
+<section class="card">
+
+  <div class="card-header">
+    <span class="card-title">Cuerpo técnico</span>
+  </div>
+
+  <!-- LOADING -->
+  <div class="empty-state" *ngIf="pageState.loading">
+    <div class="empty-icon">⏳</div>
+    <p>Cargando información del cuerpo técnico...</p>
+  </div>
+
+  <!-- ERROR -->
+  <div class="empty-state" *ngIf="!pageState.loading && pageState.errorMessage">
+    <div class="empty-icon">⚠️</div>
+    <p>{{ pageState.errorMessage }}</p>
+  </div>
+
+  <!-- CONTENIDO -->
+  <div *ngIf="!pageState.loading && !pageState.errorMessage" class="grid-3 gap-20">
+
+    <!-- PANEL 1 - ENTRENADOR -->
+    <section class="card coach-panel">
+      <div class="card-header">
+        <span class="card-title">Entrenador</span>
+      </div>
+
+      <!-- DATOS DEL ENTRENADOR -->
+      <div class="coach-info-container">
+
+        <div class="coach-info-title">Datos 👤</div>
+
+        <div class="coach-info-item">
+          <div class="title-label">Nombre</div>
+          <div class="coach-info-value">{{ pageState.coach?.name }}</div>
+        </div>
+
+        <div class="coach-info-item">
+          <div class="title-label">Nacionalidad</div>
+          <div class="coach-info-value">{{ pageState.coach?.nationality }}</div>
+        </div>
+
+        <div class="coach-info-item">
+          <div class="title-label">Edad</div>
+          <div class="coach-info-value">{{ pageState.coach?.age }}</div>
+        </div>
+
+      </div>
+
+      <!-- PERFIL DEL ENTRENADOR -->
+      <div class="coach-profile-container">
+        <div class="title-label">Perfil 🎯</div>
+        <div class="coach-profile-value">
+          {{ pageState.coach?.profileLabel }}
+        </div>
+
+        <div class="coach-profile-description">
+          {{ pageState.coach?.profileDescription }}
+        </div>
+      </div>
+
+      <!-- MÉTRICAS -->
+      <div class="coach-metrics-container">
+        <div class="title-label">Métricas 📊</div>
+
+        <div class="stat-row" *ngFor="let metric of coachMetrics">
+          <div class="stat-label">{{ metric.label }}</div>
+
+          <div class="stat-bar">
+            <div class="progress-bar">
+              <div class="progress-fill" [style.width.%]="metric.value"></div>
+            </div>
+          </div>
+
+          <div class="stat-value">{{ metric.value }}</div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PANEL 2 - CONFIGURACIÓN TÁCTICA -->
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Configuración táctica</span>
+      </div>
+
+      <div class="grid-2 gap-16">
+
+        <!-- Estrategia -->
+        <div>
+          <label class="form-label">Estrategia</label>
+
+          <select class="form-control" [(ngModel)]="pageState.selectedStrategy"
+            (ngModelChange)="onStrategyChange($event)">
+            <option *ngFor="let s of pageState.strategies" [ngValue]="s.strategy">
+              {{ translateStrategy(s.strategy) }}
+            </option>
+          </select>
+
+          <div class="mt-16">
+            <div class="badge badge-primary">{{ selectedStrategyDescription }}</div>
+          </div>
+        </div>
+
+        <!-- Formación -->
+        <div>
+          <label class="form-label">Formación</label>
+
+          <select class="form-control" [(ngModel)]="pageState.selectedFormation"
+            (ngModelChange)="onFormationChange($event)">
+            <option *ngFor="let f of pageState.formations" [ngValue]="f.formation">
+              {{ f.formation }}
+            </option>
+          </select>
+
+          <div class="mt-16">
+            <div class="badge badge-primary">{{ selectedFormationDescription }}</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BADGE DE COMPATIBILIDAD -->
+      <div class="mt-20">
+        <span class="badge badge-full-width" [ngClass]="{
+              'badge-green': pageState.isSelectedFormationCompatible,
+              'badge-red': !pageState.isSelectedFormationCompatible
+            }">
+          {{ pageState.tacticalStatusLabelKey }}
+        </span>
+      </div>
+
+      <!-- BOTÓN RESTAURAR -->
+      <button class="btn btn-ghost btn-full mt-20" (click)="onRestoreDefault()">
+        Restaurar táctica por defecto
+      </button>
+
+      <!-- COMPATIBILIDAD -->
+      <div class="mt-20">
+        <h4 class="title-label">Compatibilidad táctica 🧩</h4>
+
+        <div class="mt-16">
+          <div class="form-label">Formaciones compatibles</div>
+          <div class="coaching-chip-list">
+            <span class="badge badge-primary" *ngFor="let f of pageState.compatibleFormations">
+              {{ f }}
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-16">
+          <div class="form-label">Estrategias compatibles</div>
+          <div class="coaching-chip-list">
+            <span class="badge badge-primary" *ngFor="let s of pageState.compatibleStrategies">
+              {{ translateStrategy(s) }}
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    
+    <!-- PANEL 3 - RATING DEL EQUIPO -->
+    <section class="card">
+      <div class="card-header rating-header-with-icon">
+        <span class="card-title">Rating del equipo</span>
+
+        <span class="info-icon"
+          title="Los ratings del equipo se calculan combinando el rating base (valor original del equipo), el impacto de la estrategia elegida (modificaciones positivas o negativas definidas por el catálogo táctico) y una penalidad de −5 si la estrategia y la formación no son compatibles. El delta mostrado representa la diferencia total aplicada al rating base, y el rating final es el resultado de sumar base + impacto + penalidad.">
+          ℹ️
+        </span>
+      </div>
+
+      <div *ngFor="let stat of teamRatings" class="mt-16">
+        <div class="stat-box">
+          <div class="stat-value">{{ stat.eff }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+
+          <div class="progress-bar mt-10">
+            <div class="progress-fill" [style.width.%]="stat.eff"></div>
+          </div>
+
+          <div class="mt-6" [ngClass]="{
+                       'badge-green': stat.delta > 0,
+                       'badge-red': stat.delta < 0,
+                       'badge-gray': stat.delta === 0
+                     }" class="badge">
+            Δ {{ stat.delta >= 0 ? '+' + stat.delta : stat.delta }}
+          </div>
+          <div class="rating-details">
+            Base: {{ stat.base }} |
+            Estrategia: {{ stat.strategyDelta }} |
+            Penalidad: {{ stat.penalty }}
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </div>
+</section>

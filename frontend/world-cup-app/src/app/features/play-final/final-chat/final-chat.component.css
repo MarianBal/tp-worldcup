@@ -1,0 +1,112 @@
+/* Overwritten styles */
+.btn-primary {
+  margin: 20px;
+}
+
+.card {
+  margin-bottom: 20px;
+}
+
+/* New styles */
+.chat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Card game */
+.match-card-team {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.match-card-name {
+  font-size: 13px;
+  font-weight: 600;
+  width: 30%;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.match-card-score {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--team-text-light);
+  min-width: 80px;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+/* Info */
+.match-info {
+  display: flex;
+  justify-content: space-around;
+  padding: 16px;
+  background: var(--bg-card-hover);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.info-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.final-result {
+  text-align: center;
+  padding: 32px;
+  background: var(--team-highlight);
+  border: 1px solid color-mix(in srgb, var(--team-primary) 30%, transparent);
+  border-radius: var(--radius);
+  margin-top: 16px;
+}
+
+.final-result h2 {
+  font-size: 24px;
+  color: var(--team-primary);
+  margin-bottom: 8px;
+}
+
+.final-result p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Message styles*/
+.message {
+  margin: 15px;
+}
+
+.message span {
+  font-style: italic;
+  margin-top: 5px;
+}
+
+/* Error */
+.action-error {
+  color: var(--color-danger, #e25c5c);
+  font-size: 13px;
+  margin: 8px 16px 0;
+}
+
+/* Action buttons */
+.action-btn {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--team-secondary) 30%, transparent);
+  color: var(--team-text-light);
+  border: 0px;
+}
+
+.action-btn-warning {
+  background: rgba(255, 193, 7, 0.22);
+  color: #FFC107;
+}
